@@ -26,10 +26,16 @@ export function UpdateInvoice({ id }: { id: string }) {
 }
 
 export function DeleteInvoice({ id }: { id: string }) {
-  const deleteInvoiceWithId = deleteInvoice.bind(null, id);
+  async function deleteInvoiceAction() {
+    'use server';
+    const result = await deleteInvoice(id);
+    if (result?.message) {
+      throw new Error(result.message);
+    }
+  }
 
   return (
-    <form action={deleteInvoiceWithId}>
+    <form action={deleteInvoiceAction}>
       <button type="submit" className="rounded-md border p-2 hover:bg-gray-100">
         <span className="sr-only">Delete</span>
         <TrashIcon className="w-5" />
